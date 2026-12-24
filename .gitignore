@@ -1,0 +1,9 @@
+# The lyrics: received from the private data repo, never committed.
+data/input/
+data/work/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store

@@ -1,0 +1,10 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #0b0d17;
+  color: #f2efe6;
+}
+
+body {
+  margin: 0;
+}
