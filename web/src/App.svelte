@@ -162,7 +162,7 @@
     <header class="panel" bind:clientHeight={topHeight}>
       <div class="title">
         <h1>Pop Music Lyric Map</h1>
-        {#if !phone}<p>Every line of every Top 20 hit since 1958, placed by meaning.</p>{/if}
+        {#if !phone}<p>{data.meta.lines.toLocaleString('en-US')} lines from {data.meta.songs.toLocaleString('en-US')} Top 20 hits since {data.meta.minYear}, placed by meaning.</p>{/if}
       </div>
       <nav>
         <button aria-pressed={storyOn} disabled={!story} onclick={() => (storyOn ? story!.close() : story!.go(0))}>Story</button>
