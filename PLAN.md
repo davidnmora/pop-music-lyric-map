@@ -40,6 +40,8 @@ Two of its ideas are kept: score a song by its lines, and split similar lines in
 - **Most shared idea:** "I love you" and its variants, in roughly 330 to 370 other songs.
 - **Over time:** the average score peaks for songs of the 1980s and 1990s and is lowest in the 2020s, in both models.
 
+**To repeat it:** the threshold is the similarity that only 3 in 100,000 random line pairs reach, set per model because their scales differ: 0.831 for harrier-oss-v1-270m, 0.694 for all-MiniLM-L6-v2 (1 in 10,000 and 1 in 100,000 were also tried; rank correlation across all settings was 0.83 to 0.98). Lines were compared all against all on the Mac's GPU in blocks of 4,096, which takes under a minute per model, so no approximate index is needed. The pilot scripts were throwaway and are not kept.
+
 ### What the pilot does not settle
 
 1. **Common is not the same as cliche.** Short plain lines win: the leaders average about 5 words a line, against 7.4 overall. "I love you" is common speech; "I can see it in your eyes" is a stock phrase. The story needs both measures (below).
