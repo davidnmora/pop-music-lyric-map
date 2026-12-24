@@ -38,7 +38,7 @@
     {/each}
   </div>
   {#if tab === 'phrases'}
-    <p class="note">The lines most hits share, each standing for every line that means the same. The number is how many hits have one. Choose a line to light them all.</p>
+    <p class="note">The lines most hits share, each standing for every line that means the same. The number is how many hits have one, covers counted once. Choose a line to light them all.</p>
     <ol>
       {#each data.families.slice(0, shown) as family (family.point)}
         <li>

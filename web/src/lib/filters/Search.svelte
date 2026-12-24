@@ -71,7 +71,7 @@
   />
   {#if open && wanted.length > 1}
     <div class="results panel" tabindex="-1">
-      {#if explorer.matches}
+      {#if explorer.matches?.lines}
         <button class="row lyric" onclick={() => { open = false; onfilter(); }}>
           Lyrics with “{clip(explorer.phrase.trim())}”
           <span>{explorer.matches.lines.toLocaleString('en')} {explorer.matches.lines === 1 ? 'line' : 'lines'}</span>

@@ -31,7 +31,7 @@ Most likely to matter first. Each can be changed on its own.
 Love" (Justin Bieber feat. Usher) may be the version without Usher.
 
 **Below the pilot:** half a song predicts its other half at 0.84 (pilot 0.87) and both models share 25 of their top 50
-(pilot 27). Their overall agreement is the same, 0.93. The pilot counted ad-libs and near-repeats, which helped it here.
+(pilot 27). Their overall agreement is the same, 0.93. The pilot also counted ad-libs and near-repeats, which may explain it.
 
 ## Can the question be answered?
 
@@ -244,3 +244,4 @@ Genre, gender, love-song types, audio, songs that peaked below #20, and any serv
 - 2026-12-23: phase 2 done: 246,286 lines from 8,430 songs, 7,963 ranked. "I love you" and its variants are in 448 songs. Figures in [data/build/report.md](data/build/report.md).
 - 2026-12-23: phase 3 done: deck.gl holds 60 frames a second for panning, zooming and playing on an M2 Max. First draw needs about 2.4 MB, everything at start about 6.1 MB. The phone layout was checked in an emulated phone, not on a real one.
 - 2026-12-23: phases 4, 5 and 6 done, apart from your review of the region names and the story (decisions 3 and 4).
+- 2026-12-23: phase 7 done: lyric-viz points here and is archived on GitHub; the other repos' READMEs link here. The local `lyric-viz` folder stays.
