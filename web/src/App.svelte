@@ -87,7 +87,8 @@
       });
       explorer = ex;
       era = player;
-      // Two frames on, the panels have been measured.
+      // The first camera brings up the panels; two frames on they are measured, and the map can keep clear of them.
+      map.fit(null, insets(), { milliseconds: 0 });
       await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       map.fit(null, insets(), { milliseconds: 0 });
       if (ex.song !== null) look(pointsOfSong(loaded, ex.song));

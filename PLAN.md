@@ -7,7 +7,31 @@ Every line of every Top 20 Billboard hit since 1958 as a point on a map, placed 
 
 Replaces `lyric-viz` (2023 prototype). Genre, gender and love-song labels are out.
 
-Status: approved 2026-12-23. What is done is under Progress.
+Status: approved 2026-12-23; built and live the same day. Start with [Decisions to review](#decisions-to-review): what was
+decided along the way, and how to change it. The sections after it are the plan, updated where the build differs.
+
+## Decisions to review
+
+Most likely to matter first. Each can be changed on its own.
+
+| # | Decision | Why | To change it |
+|---|---|---|---|
+| 1 | **AI judges stood in for you at the checkpoint.** Three Claude judges rated 100 line pairs and 30 song pairs, blind; the majority counts. The site says so | You asked not to be stopped | `make judge` asks you the same pairs, then `make export report` |
+| 2 | **Songs are ranked by shared lines only.** The stock-phrase score is worked out and reported, but not on the site | It agreed with the judges on 18 of 30 song pairs, under the 70% bar; shared lines agreed on 22 | `stock_phrase_score` is in `data/work/scores/songs.parquet`; add it to `song_columns` in `export.py` and to the Rankings panel |
+| 3 | **The story's text** is written and live, not yet approved by you | Phase 5 asked for your approval | `web/src/lib/story/steps.ts` holds the words; numbers fill in themselves |
+| 4 | **Region names** (152) were drafted by Claude and only skimmed. The vaguest areas: "Come along with me", "Hands up and move", "Lips and friends", "Mirrors and magazines" | Phase 4 asked for your review | Edit `name` in `data/curated/regions.csv`, then `make export` |
+| 5 | **Only the words of a line are compared**, without case, punctuation or bracketed ad-libs. This reverses the earlier finding that lines should be embedded as written | It told similar from different better on the judged pairs (AUC 0.84 against 0.80), and the same words now always match | `match_key` in `embed.py` and `similarity.py` |
+| 6 | **Lines of sung sounds or numbers are left out** ("Ooh, oh, yeah", "One, two, three, four"), as is anything over 200 characters | They came out as pop's top cliche; long passages could hold most of a text | `SOUNDS`, `NUMBERS`, `MAX_LINE_CHARS` in `config.py` |
+| 7 | **Similar means 3 in 100,000 random pairs**, as in the pilot. 77% of judged pairs above it are similar, and 81% of the similar ones are above it | Rates from 2 to 6 in 100,000 did about equally well | `RANDOM_PAIR_RATE` in `config.py` |
+| 8 | **27 records with a slash in the title are kept as one song** (medleys, mashups, "24/7"); the other 63 are double A-sides and not ranked | One recording, one song | `data/curated/double_a_sides.csv` |
+| 9 | **"Was it already a cliche?" is shown as a count** ("9 of its 20 lines had already been sung"), not as a rate per 1,000 earlier songs | The rate came out at fractions nobody could picture | `said_earlier` in `cliche.py` |
+| 10 | **One search box** for lyrics, artists and songs, and the lyric text itself appears when you zoom in | Fewer controls | `Search.svelte`, `Labels.svelte` |
+
+**Open questions in the lyrics** (data repo, nothing changed): 2Pac's "Thugz Mansion" may be a remix text, and "Somebody To
+Love" (Justin Bieber feat. Usher) may be the version without Usher.
+
+**Below the pilot:** half a song predicts its other half at 0.84 (pilot 0.87) and both models share 25 of their top 50
+(pilot 27). Their overall agreement is the same, 0.93. The pilot counted ad-libs and near-repeats, which helped it here.
 
 ## Can the question be answered?
 
@@ -53,22 +77,22 @@ Two of its ideas are kept: score a song by its lines, and split similar lines in
 
 | Term | Definition |
 |---|---|
-| `line` | A lyric line as the data repo has it, kept once per song. Repeats are found with a `match_key` (ignores case, punctuation and bracketed ad-libs), and near-identical lines are merged for scoring |
-| `similar` | Cosine similarity of full embeddings at or above the threshold |
+| `line` | A lyric line as the data repo has it, kept once per song. Repeats are found with a `match_key` (ignores case, punctuation and bracketed ad-libs), and near-identical lines are merged for scoring. Lines of sung sounds or numbers are left out |
+| `similar` | Cosine similarity of full embeddings at or above the threshold (0.910 for harrier, 0.695 for MiniLM) |
 | `other_song_count` | Distinct other songs with a similar line, covers left out |
 | `commonness` | Song score: mean of log(1 + `other_song_count`) |
-| `stock_phrase_score` | Song score: the same, but each line is compared with what is expected for its length and how ordinary its words are. This rewards formulas over plain speech |
-| `earlier_song_rate` | Similar songs per 1,000 *earlier* songs: was it already a cliche when released? Shown only from 1970, when there is enough history |
-| `cliche_family` | One exemplar line and all lines similar to it, taken greedily from the most shared line down. Easy to explain, and no chains of loosely related lines |
+| `stock_phrase_score` | Song score: the same, but each line is compared with what is expected for its length and how ordinary its words are. This rewards formulas over plain speech. It failed the checkpoint, so it is only in the report |
+| `earlier_lines` | How many of a song's lines an earlier hit already had. Shown only from 1970, when there is enough history |
+| `cliche_family` | One exemplar line and all lines similar to it, taken greedily from the most shared line down, and named by its most usual wording (used word for word by 3 or more songs). Easy to explain, and no chains of loosely related lines |
 | `rank_range` | Where the song lands across resamples and both models. The site shows this, never a bare "#1" |
 
-Rules: English songs only for scoring (all languages on the map); at least 12 lines to be ranked; covers are songs with the same title or 30% or more shared lines.
+Rules: English songs only for scoring (all languages on the map); at least 12 lines to be ranked; covers are songs with the same title or 30% or more shared lines, and several versions of one song count as one.
 
 **Checkpoint before writing the story.** You judge about 100 line pairs (similar or not) and 30 song pairs (which is more cliche), without seeing scores. The threshold comes from the first set. If neither score agrees with you on at least 70% of the song pairs, the story becomes "What are pop's biggest cliches?", about cliche families, which the pilot already supports.
 
 ## Two rules for the lyrics
 
-1. **The data repo is the only source of truth, and this repo only slices.** It splits texts into lines and counts them; it never repairs them. If a page leftover turns up, the build stops and the fix goes into the data repo. Lines keep their case and spelling: that text is embedded and shown. The `match_key` is only for finding repeats and for search.
+1. **The data repo is the only source of truth, and this repo only slices.** It splits texts into lines and counts them; it never repairs them. If a page leftover turns up, the build stops and the fix goes into the data repo. Lines keep their case and spelling where they are shown. The `match_key`, their bare words, finds repeats and is what gets embedded.
 2. **No lyrics in git as readable texts.** `data/input/` is pulled in locally and ignored by git. What is committed is the site's packed data: each distinct line once, shuffled across all songs, with line order and repeats dropped. No song can be read in sequence from it.
 
 ## Technology
@@ -108,6 +132,8 @@ pop-music-lyric-map/
     layout.py                     2-D positions
     regions.py                    clusters and their names
     export.py                     files for the site
+    story.py                      the figures the story quotes
+    judge.py                      the blind judgements, and `make judge`
     report.py                     data/build/report.md
     tests/                        small hand-made songs with known answers
   web/
@@ -142,8 +168,8 @@ pop-music-lyric-map/
 | `points.bin` | per line: position, song, `other_song_count`, region | at start |
 | `songs.json`, `artists.json` | details, scores, rank ranges | at start |
 | `regions.json`, `families.json` | map labels, cliche families | at start |
-| `lines.bin` | the text, compressed, in shuffled order | right after the first draw |
-| `similar/{n}.json` | similar lines, in groups of about 100 songs | on click |
+| `lines.bin` | the text, compressed, in shuffled order | with the rest, drawn without waiting for it |
+| `similar/{n}.bin` | similar lines, in groups of about 100 songs | on click |
 
 Target: first draw within 3 MB, everything at start within 8 MB, gzipped.
 
@@ -214,4 +240,7 @@ Genre, gender, love-song types, audio, songs that peaked below #20, and any serv
 - Finding: letter case changes the embeddings (median similarity 0.946 between a line and its lowercase form), so lines are embedded as written. The pilot embedded lowercase lines without punctuation; phase 2 repeats its tests on the text as written.
 - 2026-12-23: phase 1: `make receive` and `make lines` give 247,766 lines from 8,430 songs. Two songs have none: Woo-Hoo (no real words) and Sukiyaki by Kyu Sakamoto (Japanese text has no spaces, so the word count fails).
 - 2026-12-23: phase 1 done. The site is live at https://davidnmora.github.io/pop-music-lyric-map/ (placeholder).
-- Next: phase 2 (embeddings, similarity, scores), up to the checkpoint. Phase 3 (drawing test) can run alongside.
+- 2026-12-23: more page leftovers (blurbs, credits, stage notes) turned up in 447 texts and were removed in the data repo; its check now covers them.
+- 2026-12-23: phase 2 done: 246,286 lines from 8,430 songs, 7,963 ranked. "I love you" and its variants are in 448 songs. Figures in [data/build/report.md](data/build/report.md).
+- 2026-12-23: phase 3 done: deck.gl holds 60 frames a second for panning, zooming and playing on an M2 Max. First draw needs about 2.4 MB, everything at start about 6.1 MB. The phone layout was checked in an emulated phone, not on a real one.
+- 2026-12-23: phases 4, 5 and 6 done, apart from your review of the region names and the story (decisions 3 and 4).
