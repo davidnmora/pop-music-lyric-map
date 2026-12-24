@@ -1,9 +1,10 @@
 // All drawing sits behind this class, so the library can be swapped without touching the rest of the site.
-import { Deck, LinearInterpolator, OrthographicView, type OrthographicViewState, type PickingInfo } from '@deck.gl/core';
+import { Deck, OrthographicView, type OrthographicViewState, type PickingInfo } from '@deck.gl/core';
 import { DataFilterExtension } from '@deck.gl/extensions';
 import { ScatterplotLayer } from '@deck.gl/layers';
 import { WORLD, type MapData } from '../data/types';
 import { countColor } from './colors';
+import { Glide } from './glide';
 
 export interface Camera {
   x: number;
@@ -39,6 +40,7 @@ const yearFilter = new DataFilterExtension({ filterSize: 1 });
 const MAX_ZOOM = 9;
 /** Opacity of the lines that are not lit. Far out they overlap, so each must be fainter. deck.gl raises it to 1/2.2. */
 const dimmed = (zoom: number) => 0.003 + 0.015 * Math.max(0, Math.min(1, zoom / 3));
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class LyricMap {
@@ -101,13 +103,13 @@ export class LyricMap {
   }
 
   /** Move so these points fill the free part of the screen; all points when null. `core` goes for where most of them are. */
-  fit(points: ArrayLike<number> | null, insets: Insets, { milliseconds = 1600, core = false } = {}): void {
+  fit(points: ArrayLike<number> | null, insets: Insets, { milliseconds, core = false }: { milliseconds?: number; core?: boolean } = {}): void {
     const box = points && points.length ? this.extent(core ? this.core(points) : points) : this.home;
     this.go(this.fitted(box, insets), milliseconds);
   }
 
   zoomBy(step: number): void {
-    this.go({ ...this.view, zoom: this.clampZoom(this.zoom + step) }, 250);
+    this.go({ target: this.view.target, zoom: this.zoom + step }, 250);
   }
 
   get camera(): Camera {
@@ -125,18 +127,23 @@ export class LyricMap {
 
   private clampZoom = (zoom: number) => Math.max(-3, Math.min(MAX_ZOOM, zoom));
 
-  private go(target: OrthographicViewState, milliseconds: number): void {
-    const animate = milliseconds > 0 && !reducedMotion();
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-    this.setView(
-      {
-        ...target,
-        transitionDuration: animate ? milliseconds : 0,
-        transitionInterpolator: animate ? new LinearInterpolator({ transitionProps: ['target', 'zoom'] }) : undefined,
+  /** Glide there from wherever the camera is now; a drag or the wheel takes over. */
+  private go({ target, zoom }: OrthographicViewState, milliseconds?: number): void {
+    const to = this.clampZoom(zoom as number);
+    const view = { target, zoom: to, zoomX: to, zoomY: to };
+    if (milliseconds === 0 || reducedMotion() || !this.deck.isInitialized) return this.setView(view, false);
+    const { clientWidth: width, clientHeight: height } = this.container;
+    // deck.gl reports each frame of the move to setView, so the camera here is always the one on screen.
+    this.deck.setProps({
+      viewState: {
+        ...view,
+        minZoom: -3,
+        maxZoom: MAX_ZOOM,
+        transitionDuration: milliseconds ?? 'auto',
+        transitionInterpolator: new Glide(Math.min(width, height), milliseconds),
         transitionEasing: ease,
-      } as OrthographicViewState,
-      false,
-    );
+      } as never,
+    });
   }
 
   private setView(view: OrthographicViewState, moved: boolean): void {
