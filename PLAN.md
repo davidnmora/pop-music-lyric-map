@@ -211,3 +211,5 @@ Genre, gender, love-song types, audio, songs that peaked below #20, and any serv
 - 2026-12-23: phase 0 done, in the data repo. Leftovers removed from 3,670 texts (852 ads, the rest section tags), with a check that fails if any return. Two songs had another song's lyrics (Cars by Gary Numan, Just A Dream by Jimmy Clanton): both replaced.
 - Finding: letter case changes the embeddings (median similarity 0.946 between a line and its lowercase form), so lines are embedded as written. The pilot embedded lowercase lines without punctuation; phase 2 repeats its tests on the text as written.
 - 2026-12-23: phase 1: `make receive` and `make lines` give 247,766 lines from 8,430 songs. Two songs have none: Woo-Hoo (no real words) and Sukiyaki by Kyu Sakamoto (Japanese text has no spaces, so the word count fails).
+- 2026-12-23: phase 1 done. The site is live at https://davidnmora.github.io/pop-music-lyric-map/ (placeholder).
+- Next: phase 2 (embeddings, similarity, scores), up to the checkpoint. Phase 3 (drawing test) can run alongside.
