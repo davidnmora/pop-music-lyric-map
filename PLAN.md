@@ -196,7 +196,7 @@ Phases 2 and 3 are independent and can run side by side.
 
 | Risk | Response |
 |---|---|
-| Publishing from a private repo needs a paid GitHub plan | Tried in phase 1. If refused, the repo is public: it holds nothing the site does not already serve |
+| Pages on a private repo needs a paid GitHub plan, which this account does not have | The repo is public. It holds nothing the site does not already serve, and never the lyric texts |
 | The lyrics are copyrighted, and not selling them does not settle that | Rule 2 above: no full or ordered texts in the repo or the site. If a rights holder objects, the text can be cut down to short excerpts without losing the map or the scores |
 | The scores reward plain speech | Two measures and the checkpoint |
 | Refreshing the data moves the whole map | Layout is saved; new songs are placed into it unless a full rebuild is asked for |
