@@ -1,4 +1,4 @@
-from pipeline.lines import PAGE_LEFTOVER, match_key, slice_song
+from pipeline.lines import PAGE_LEFTOVER, is_line, match_key, slice_song
 
 
 def test_match_key_ignores_case_punctuation_and_ad_libs():
@@ -17,3 +17,8 @@ def test_slice_keeps_the_first_spelling_once_and_in_order():
 def test_page_leftovers_are_noticed():
     assert PAGE_LEFTOVER.search("Over you[Chorus: Drake]")
     assert not PAGE_LEFTOVER.search("[Don't stop] second verse, same as the first")
+
+
+def test_sounds_and_count_ins_are_not_lines():
+    assert not any(map(is_line, ["ooh oh yeah", "one two three four", "whoa baby yeah"]))
+    assert all(map(is_line, ["one more time", "come on baby", "i do love you", "yes i do"]))

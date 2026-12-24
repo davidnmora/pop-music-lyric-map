@@ -2,3 +2,9 @@ pandas==3.1.2
 numpy==2.5.5
 pytest==9.2.0
 pyarrow==27.0.0
+scikit-learn==1.10.0
+scipy==1.18.1
+sentence-transformers==6.3.0
+torch==2.16.0
+umap-learn==0.6.1
+wordfreq==3.1.1

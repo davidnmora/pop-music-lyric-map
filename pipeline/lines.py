@@ -2,8 +2,8 @@
 
     python -m pipeline.lines
 
-`text` is the line as the data repo has it, case included: it is what gets embedded and shown. `match_key` ignores case,
-punctuation and bracketed ad-libs, and only serves to find repeats and to search.
+`text` is the line as the data repo has it, and what the site shows. `match_key` is its words without case, punctuation and
+bracketed ad-libs: it finds repeats and is what gets embedded.
 """
 import re
 import sys
@@ -27,13 +27,19 @@ def match_key(text):
     return _plain(BRACKETED.sub(" ", text)) or _plain(text)
 
 
+def is_line(key):
+    """Enough different words to say something. "a" and "do" are words as well as sounds, so they count when others do."""
+    words = set(key.split())
+    return len(words) >= config.MIN_DISTINCT_WORDS and len(words - config.SOUNDS - config.NUMBERS) >= 2
+
+
 def slice_song(lyrics):
-    """The distinct lines of one text, in order, as (text, match_key), leaving out lines with too few words."""
+    """The distinct lines of one text, in order, as (text, match_key), leaving out lines with too few words and passages of prose."""
     kept = {}
     for text in lyrics.split("\n"):
         text = text.strip()
         key = match_key(text)
-        if len(set(key.split())) >= config.MIN_DISTINCT_WORDS:
+        if is_line(key) and len(text) <= config.MAX_LINE_CHARS:
             kept.setdefault(key, text)
     return [(text, key) for key, text in kept.items()]
 
