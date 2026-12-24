@@ -92,9 +92,17 @@ def said_earlier(pairs, song_of_line, debut):
     return np.bincount(pairs["line"][earlier], minlength=len(song_of_line)) > 0
 
 
-def families(pairs, song_of_line, work, limit, eligible):
+def usual_spelling(lines):
+    """True for one line per wording: the spelling most songs use, the shorter one on a tie."""
+    table = pd.DataFrame({"key": lines["match_key"], "uses": lines.groupby("text")["text"].transform("size"), "length": lines["text"].str.len()})
+    first = table.sort_values(["uses", "length"], ascending=[False, True], kind="stable").drop_duplicates("key").index
+    return lines.index.isin(first)
+
+
+def families(pairs, song_of_line, work, limit, eligible, wording_songs):
     """Greedy families: the line shared by most songs and every line similar to it, then again with what is left.
 
+    Of lines shared by nearly as many (80%), the wording most songs use stands for the family.
     Returns [(exemplar line, member lines, works)]. Only `eligible` lines can be exemplars.
     """
     import heapq
@@ -122,6 +130,10 @@ def families(pairs, song_of_line, work, limit, eligible):
         if heap and -works_count > heap[0][0]:
             heapq.heappush(heap, (-works_count, i))
             continue
+        rivals = [m for m in members if eligible[m] and wording_songs[m] > wording_songs[i] and size(m)[1] >= 0.8 * works_count]
+        if rivals:
+            i = max(rivals, key=lambda m: (wording_songs[m], -m))
+            members = size(i)[0]
         members = np.concatenate([[i], members])
         free[members] = False
         found.append((int(i), members, len(np.unique(work[song_of_line[members]]))))
@@ -186,7 +198,9 @@ def main():
     song_table["earlier_lines"] = np.where(year >= config.EARLIER_FROM_YEAR, earlier_lines, np.nan)
 
     wording_songs = lines.groupby("match_key")["song"].transform("nunique").to_numpy()
-    found = families(main_pairs, song, work, config.FAMILIES, english & (wording_songs >= config.FAMILY_MIN_SONGS))
+    # Naming a family can cost it a few songs, so the order is settled at the end.
+    found = families(main_pairs, song, work, config.FAMILIES, english & usual_spelling(lines) & (wording_songs >= config.FAMILY_MIN_SONGS), wording_songs)
+    found.sort(key=lambda f: -f[2])
     family_table = pd.DataFrame([(i, exemplar, len(members), count) for i, (exemplar, members, count) in enumerate(found)], columns=["family", "exemplar", "lines", "songs"])
     family_table["stock"] = line_table["stock_main"].to_numpy()[family_table["exemplar"]]
     family_lines = pd.DataFrame({"line": np.concatenate([m for _, m, _ in found]), "family": np.repeat(np.arange(len(found)), [len(m) for _, m, _ in found])})

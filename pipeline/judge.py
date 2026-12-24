@@ -17,7 +17,7 @@ from pipeline import config, embed
 from pipeline.similarity import device, load_songs_and_lines
 
 FOLDER = config.WORK / "judge"
-BANDS = [(-9, -6), (-6, -3), (-3, 0), (0, 3), (3, 6), (6, 20)]  # similarity minus the threshold, in hundredths
+RATES = [1e-4, 5e-5, 2.5e-5, 1.2e-5, 6e-6, 3e-6, 0]  # pairs are drawn from between each two, as shares of random pairs
 PER_BAND = 17
 SONG_PAIRS = 30
 
@@ -30,12 +30,13 @@ def draw_lines(rng):
     lines = lines[(songs["language"] == "english").to_numpy()[lines["song"]]].drop_duplicates("match_key").sample(20_000, random_state=config.SEED).reset_index(drop=True)
     vectors = torch.tensor(embed.load("main", lines["match_key"]).astype(np.float32), device=device())
     sims = torch.triu(vectors @ vectors.T, diagonal=1).cpu().numpy()
-    threshold = json.loads((config.WORK / "threshold-main.json").read_text())["threshold"]
+    a, b = np.nonzero(sims >= np.quantile(sims[0, 1:], 0.95))
+    order = np.argsort(-sims[a, b])
+    a, b, total = a[order], b[order], len(lines) * (len(lines) - 1) / 2
     rows = []
-    for low, high in BANDS:
-        a, b = np.nonzero((sims >= threshold + low / 100) & (sims < threshold + high / 100))
-        picked = rng.choice(len(a), PER_BAND, replace=False)
-        rows += [(lines["text"][a[i]], lines["text"][b[i]], round(float(sims[a[i], b[i]]), 4)) for i in picked]
+    for high, low in zip(RATES, RATES[1:]):
+        for i in rng.choice(np.arange(int(low * total), int(high * total)), PER_BAND, replace=False):
+            rows.append((lines["text"][a[i]], lines["text"][b[i]], round(float(sims[a[i], b[i]]), 4)))
     return pd.DataFrame(rows, columns=["line_a", "line_b", "similarity"]).sample(frac=1, random_state=config.SEED).reset_index(drop=True)
 
 

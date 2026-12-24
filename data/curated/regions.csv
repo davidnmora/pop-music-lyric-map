@@ -1,0 +1,153 @@
+level,id,parent,x,y,lines,name
+1,0,,3.293,6.588,12302,Come along with me
+1,1,,5.332,1.544,8427,Skies and faraway places
+1,2,,8.482,6.872,17931,Saying I can't
+1,3,,1.539,3.029,10580,Baby and girl talk
+1,4,,6.861,6.179,12642,"Drama, lies and madness"
+1,5,,4.106,4.887,14152,Hands up and move
+1,6,,7.288,2.768,9829,"Money, food and drink"
+1,7,,1.327,6.689,12088,Needing and holding you
+1,8,,1.979,5.081,10823,Feeling good
+1,9,,6.544,7.882,11012,Heartbreak and goodbyes
+1,10,,5.488,3.321,14344,"Cars, clothes and streets"
+1,11,,9.239,4.912,5398,Lonely and broke
+1,12,,3.25,3.232,12117,"Family, girls and home"
+1,13,,2.904,1.137,7292,Music and dancing
+1,14,,9.571,7.08,14083,Don't and never
+1,15,,-0.071,4.708,10231,Love and kisses
+1,16,,2.34,8.054,11702,Telling and knowing
+1,17,,5.008,6.712,10733,Leaving and time passing
+1,18,,3.92,7.985,7730,Looking and waiting
+1,19,,6.613,4.725,11855,"Insults, guns and threats"
+1,20,,4.669,0.224,6830,Nights and days
+1,21,,6.705,0.779,7072,"Weather, fire and sea"
+2,0,19,6.595,3.917,1140,"Dogs, cards and bragging"
+2,1,15,0.01,5.044,2714,Giving you my love
+2,2,17,4.389,6.882,2073,Every day things change
+2,3,2,8.157,7.865,2255,Not understanding
+2,4,21,6.568,-0.055,1256,Pouring rain
+2,5,12,3.483,3.068,1238,"Boys, girls and brothers"
+2,6,11,9.723,5.772,1339,"Don't leave, don't worry"
+2,7,18,3.399,7.976,1710,Look at me
+2,8,4,6.148,5.773,1779,Death and dying
+2,9,8,2.509,4.706,1534,Lips and friends
+2,10,20,4.308,0.153,2931,All night long
+2,11,3,1.224,2.822,2983,Come on baby
+2,12,2,8.903,6.191,2673,Don't waste my time
+2,13,7,2.05,6.53,2231,You and me together
+2,14,10,5.855,3.623,2651,Clothes and hair
+2,15,9,6.215,7.182,1818,Losing my mind
+2,16,5,4.77,4.515,1473,Hands in the air
+2,17,1,5.077,1.516,1277,Sky and the South
+2,18,6,7.578,2.125,2310,"Sugar, drinks and smoke"
+2,19,14,9.81,7.243,2223,Never letting you go
+2,20,0,2.909,6.04,2147,"Come on, come on"
+2,21,5,3.362,4.376,1676,Call my name
+2,22,16,2.369,8.558,1882,I know you know
+2,23,13,2.672,0.956,1681,Singing songs
+2,24,5,4.389,5.56,1955,Get up and turn
+2,25,18,4.535,8.238,1490,Waiting and remembering
+2,26,19,6.667,5.304,2245,Cursing and devils
+2,27,7,0.665,5.825,1551,Giving you my heart
+2,28,21,6.319,1.126,1968,Rivers and seas
+2,29,2,8.369,6.72,2807,You're not the one
+2,30,4,6.833,5.984,2541,Driving me crazy
+2,31,9,7.2,8.211,2122,Missing you
+2,32,15,-0.389,2.969,1135,Kiss me
+2,33,7,-0.028,7.103,1171,Dreams come true
+2,34,3,2.279,3.315,2610,Hey girl
+2,35,10,4.684,2.534,1718,"Rooms, houses and towns"
+2,36,8,1.258,4.361,1175,Thankful and blessed
+2,37,19,7.401,4.434,3102,Talking down rivals
+2,38,17,4.879,6.443,1439,Let me go
+2,39,14,9.74,6.373,2855,Don't let me down
+2,40,1,6.048,1.777,1879,Birds and windows
+2,41,14,9.064,8.15,2266,Can't stop loving you
+2,42,5,3.612,5.549,2099,Come on everybody
+2,43,11,9.666,4.393,1941,All alone
+2,44,3,1.368,1.613,1172,Smiles and laughter
+2,45,13,3.455,1.865,1139,Rock and roll
+2,46,20,5.234,0.274,1932,Sun and darkness
+2,47,4,7.368,6.694,1806,Right and wrong
+2,48,13,3.03,0.066,1521,Come dance with me
+2,49,10,5.715,2.783,2654,Cars and driving
+2,50,5,4.316,3.91,1501,Mirrors and magazines
+2,51,7,1.207,7.299,1553,I need you
+2,52,0,3.203,7.252,2410,Where are you going
+2,53,18,3.723,8.532,1783,Looking in your eyes
+2,54,16,2.705,7.875,2418,What can I do
+2,55,6,7.715,3.596,2370,Money in my pocket
+2,56,8,2.055,5.584,2706,Gonna be all right
+2,57,17,5.532,6.45,1828,Take me away
+2,58,21,7.107,1.438,1320,Fire and flames
+2,59,15,-0.342,5.366,2024,I love you so
+2,60,13,2.158,1.9,1130,Angels and prayers
+2,61,16,1.571,8.297,1811,Feelings and truth
+2,62,11,8.803,5.348,1160,Can't sleep at night
+2,63,10,5.412,4.461,1648,Down on my knees
+2,64,3,0.874,3.22,2084,I love you baby
+2,65,8,1.753,4.828,1795,Looking beautiful
+2,66,10,5.025,3.784,1823,Doors and floors
+2,67,17,4.797,7.527,1914,Such a long time
+2,68,5,4.082,4.725,1846,Clapping and joyrides
+2,69,9,6.556,7.797,2374,Broken hearts
+2,70,4,6.167,6.542,1511,Falling apart
+2,71,4,7.487,6.096,1561,Tired of the lies
+2,72,12,2.599,3.784,2537,She's so fine
+2,73,6,6.437,2.377,1743,Diamonds and clubs
+2,74,2,8.601,7.454,2651,Can't take it anymore
+2,75,0,4.047,6.263,2556,One more time
+2,76,8,2.86,5.356,1714,Listen to me
+2,77,1,5.436,0.913,2359,Lights and stars
+2,78,9,6.391,8.689,1720,Tears and crying
+2,79,0,3.395,6.568,3150,Let's go
+2,80,1,5.353,2.099,1426,"Wings, planes and trains"
+2,81,2,8.322,5.785,2550,Can't get over her
+2,82,9,5.422,7.948,726,"Closed eyes, too late"
+2,83,6,8.66,2.816,178,Hey shawty
+2,84,10,5.065,3.071,2022,"Streets, roads and numbers"
+2,85,13,3.131,1.269,1821,Let the music play
+2,86,17,5.117,5.844,1892,Going up and down
+2,87,12,2.963,2.866,1756,Ladies and gentlemen
+2,88,7,1.415,6.032,1438,In your arms
+2,89,16,2.981,8.572,1415,Wondering and realizing
+2,90,2,8.916,7.017,2885,Not coming back
+2,91,18,4.039,7.423,2678,Wait a minute
+2,92,15,0.583,5.016,1268,The way you love
+2,93,7,1.791,7.248,2140,Giving you everything
+2,94,21,6.322,0.391,1048,Summer wind and seasons
+2,95,0,2.699,6.816,2039,I'll be there
+2,96,1,4.462,1.74,1486,Sleep and big cities
+2,97,10,6.379,3.192,1828,Miles and big numbers
+2,98,16,2.1,7.946,2148,Let me tell you
+2,99,12,3.047,3.603,1762,Looking in her eyes
+2,100,12,2.677,2.445,971,Mama told me
+2,101,16,2.369,7.334,2028,Doing what you want
+2,102,4,7.376,5.38,1427,Bad girls and haters
+2,103,20,4.238,0.801,1109,Waking up and partying
+2,104,20,5.19,-0.39,858,Moon and weekends
+2,105,9,5.483,8.863,482,Saying goodbye
+2,106,14,10.119,6.699,2159,Don't cry
+2,107,4,6.743,6.678,2017,Shame and fear
+2,108,14,9.356,6.707,2413,I don't want to
+2,109,6,7.087,3.301,1242,Addiction and millions
+2,110,21,7.248,0.715,1480,Hot and cold
+2,111,5,3.266,4.931,1381,Voices and friends
+2,112,19,6.611,4.768,1829,Sex talk and crime
+2,113,8,1.309,5.102,1899,Happiness and pride
+2,114,5,4.845,5.072,2221,Shake your body
+2,115,3,1.881,3.683,1731,Loving that girl
+2,116,6,7.192,2.53,1986,Hunger and food
+2,117,19,5.758,5.223,1883,Fighting words
+2,118,7,1.361,6.692,2004,Wanting you close
+2,119,15,-0.118,4.492,3090,Falling in love
+2,120,12,4.042,2.306,1115,Coming home
+2,121,17,5.453,7.087,1587,Since you've been gone
+2,122,12,4.103,3.175,1603,School and rings
+2,123,11,8.225,4.237,958,Having no money
+2,124,14,9.324,7.519,2167,Can't let you go
+2,125,12,3.72,3.829,1135,When I was young
+2,126,18,4.054,10.409,69,Bounce and check yourself
+2,127,2,7.893,7.256,2110,Always on my mind
+2,128,19,6.051,4.424,1656,Guns and knives
+2,129,9,6.977,7.24,1770,Hurt and hard times

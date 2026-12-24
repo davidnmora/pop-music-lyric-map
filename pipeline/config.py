@@ -40,10 +40,11 @@ PROMPTS = {"main": "sts_query", "check": None}
 EMBED_MAX_TOKENS = 128
 # Two lines are `similar` when their cosine similarity is one that only this share of random line pairs reaches. The
 # similarity itself is worked out per model, because their scales differ (see data/build/report.md). The rate comes from
-# the judged line pairs (data/curated/judged_line_pairs.csv): of the rates tried, it agrees with most judgements.
-RANDOM_PAIR_RATE = 8e-6
+# the judged line pairs (data/curated/judged_line_pairs.csv): rates from 2 to 6 in
+# 100,000 agree with them about equally well, and about 4 in 5 pairs above this one were judged similar.
+RANDOM_PAIR_RATE = 3e-5
 RANDOM_PAIR_SAMPLE = 24_000  # lines compared all against all to find that similarity
-BLOCK = 4096  # lines compared at a time on the GPU
+BLOCK = 1024  # lines compared at a time on the GPU: about 1 GB
 
 # Songs that share this part of the shorter song's lines are versions of one song (covers).
 COVER_SHARED_LINES = 0.30
@@ -57,12 +58,12 @@ RANK_RANGE = (5, 95)  # percentiles of a song's rank over the resamples of both 
 EARLIER_FROM_YEAR = 1970  # before this there is too little history to call anything a cliche already
 ORDINARINESS_BINS = 10
 FAMILIES = 400
-FAMILY_MIN_SONGS = 5  # a phrase can stand for a family when this many songs have it word for word
+FAMILY_MIN_SONGS = 3  # a phrase can stand for a family when this many songs have it word for word
 
 # --- Map ---
 SEED = 7
-UMAP_NEIGHBORS = 20
-UMAP_MIN_DIST = 0.08
+UMAP_NEIGHBORS = 15
+UMAP_MIN_DIST = 0.0
 UMAP_EPOCHS = 250
 REGION_COUNTS = {1: 22, 2: 130}  # level: how many
 

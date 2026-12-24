@@ -51,10 +51,19 @@ def test_said_earlier_only_looks_back():
 def test_families_take_the_most_shared_line_first_and_do_not_reuse_lines():
     # Line 0 is similar to 1, 2 and 3; line 3 also to 4 and 5. After family 0, line 3 is gone.
     song = np.arange(6)
-    found = cliche.families(pairs((0, 1), (0, 2), (0, 3), (3, 4), (4, 5)), song, song, 5, np.ones(6, dtype=bool))
+    found = cliche.families(pairs((0, 1), (0, 2), (0, 3), (3, 4), (4, 5)), song, song, 5, np.ones(6, dtype=bool), np.ones(6))
     assert found[0][0] == 0 and set(found[0][1]) == {0, 1, 2, 3} and found[0][2] == 4
     assert set(found[1][1]) == {4, 5}
 
 
 def test_dropped_g_counts_as_the_full_word():
     assert cliche.ordinariness_of_word("lovin'") >= cliche.ordinariness_of_word("loving")
+
+
+def test_a_family_is_named_by_its_usual_wording_and_spelling():
+    # Lines 0 and 1 are both similar to 2 and 3 and to each other; more songs use the words of line 1.
+    song = np.arange(4)
+    found = cliche.families(pairs((0, 1), (0, 2), (0, 3), (1, 2), (1, 3)), song, song, 1, np.ones(4, dtype=bool), np.array([1, 9, 1, 1]))
+    assert found[0][0] == 1 and set(found[0][1]) == {0, 1, 2, 3}
+    lines = pd.DataFrame({"text": ["I love you!!", "I love you", "I love you", "Go"], "match_key": ["i love you"] * 3 + ["go"]})
+    assert cliche.usual_spelling(lines).tolist() == [False, True, False, True]

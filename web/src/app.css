@@ -1,10 +1,58 @@
 :root {
+  --bg: #080a14;
+  --ink: #edeaf2;
+  --dim: #9a9fb8;
+  --line: rgba(200, 210, 255, 0.14);
+  --accent: #ffd67a;
+  --panel: rgba(13, 16, 32, 0.9);
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
-  background: #0b0d17;
-  color: #f2efe6;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
 }
-
-body {
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
   margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+button {
+  font: inherit;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button.plain {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+button.plain:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
 }
